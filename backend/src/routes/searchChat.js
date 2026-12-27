@@ -41,7 +41,9 @@ router.get("/search/keyword-suggest", (_req, res) => {
 
 // ==================== AI CHATBOT (/api/chat) ====================
 router.post("/chat", async (req, res) => {
-  const message = String(req.body?.message || req.body?.prompt || "").trim();
+  const msgs = Array.isArray(req.body?.messages) ? req.body.messages : [];
+  const lastUserMsg = [...msgs].reverse().find((m) => m && m.role === "user")?.content;
+  const message = String(req.body?.message || req.body?.prompt || lastUserMsg || "").trim();
   if (!message) return res.status(400).json({ error: "Vui lòng nhập câu hỏi." });
 
   const docs = await db.list("chatbot_docs", { is_active: true });
@@ -56,7 +58,6 @@ router.post("/chat", async (req, res) => {
 
   const topDocs = scored.slice(0, 3).map((x) => x.doc);
 
-  // If GEMINI_API_KEY is configured, call Gemini Flash (Free Tier) grounded on chatbot_docs!
   if (process.env.GEMINI_API_KEY) {
     try {
       const context = topDocs.map((d) => `[${d.title}]: ${d.content}`).join("\n");
@@ -66,31 +67,21 @@ router.post("/chat", async (req, res) => {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            contents: [
-              {
-                role: "user",
-                parts: [
-                  {
-                    text: `Bạn là trợ lý tư vấn của GEMS Health. Trả lời ngắn gọn, chính xác bằng tiếng Việt dựa trên tài liệu sau:\n${context}\n\nCâu hỏi: ${message}`,
-                  },
-                ],
-              },
-            ],
+            contents: [{ role: "user", parts: [{ text: `Bạn là trợ lý tư vấn của GEMS Health. Trả lời ngắn gọn, chính xác bằng tiếng Việt dựa trên tài liệu sau:\n${context}\n\nCâu hỏi: ${message}` }] }],
           }),
         }
       );
       const data = await resp.json();
       const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (reply) return res.json({ reply, sources: topDocs.map((d) => d.title), mode: "gemini" });
+      if (reply) return res.json({ message: { role: "assistant", content: reply }, reply, sources: topDocs.map((d) => d.title), mode: "gemini" });
     } catch (_) {}
   }
 
-  // Fallback: free zero-API-key knowledge-base response
   const best = scored[0]?.score > 0 ? scored[0].doc : topDocs[0];
   const reply = best
     ? `Theo tài liệu "${best.title}": ${best.content}`
     : "Xin chào! Tôi là trợ lý GEMS Health. Bạn có thể hỏi về sản phẩm, thư viện Ebook, khóa học hoặc chính sách vận chuyển.";
-  res.json({ reply, sources: best ? [best.title] : [], mode: "local-kb" });
+  res.json({ message: { role: "assistant", content: reply }, reply, sources: best ? [best.title] : [], mode: "local-kb" });
 });
 
 module.exports = router;
