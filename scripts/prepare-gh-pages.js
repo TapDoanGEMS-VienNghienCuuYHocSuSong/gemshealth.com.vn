@@ -4,7 +4,10 @@ const path = require("path");
 const BASE_PATH = "/gemshealth.com.vn";
 const API_ORIGIN = "https://gemshealth-platform-112829855860.asia-southeast1.run.app";
 const DDKH_API = "https://gems-ddkh-api-112829855860.asia-southeast1.run.app/";
-const EXAM_ORIGIN = "https://tapdoangems-viennghiencuuyhocsusong.github.io/HeThongThi";
+const ORG_PAGES = "https://tapdoangems-viennghiencuuyhocsusong.github.io";
+const EXAM_ORIGIN = ORG_PAGES + "/HeThongThi";
+const KYYEU_ORIGIN = ORG_PAGES + "/KyYeu";
+const DDKH_ORIGIN = ORG_PAGES + "/DinhDuongKhoaHoc";
 const SRC_DIR = path.join(__dirname, "..", "web");
 const OUT_DIR = path.join(__dirname, "..", "_gh_pages");
 
@@ -28,13 +31,16 @@ button[aria-label*="Trợ lý"],button[aria-label*="chat"],button[title*="Trợ 
 #limes-exam-fab{position:fixed;left:18px;bottom:18px;z-index:9990;font-family:system-ui,-apple-system,sans-serif}
 #limes-exam-btn{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#3e62ad,#1d4ed8);color:#fff;border:2px solid rgba(255,255,255,.88);border-radius:9999px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(30,64,175,.32);transition:transform .18s ease,box-shadow .18s ease}
 #limes-exam-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(30,64,175,.42)}
-#limes-exam-menu{display:none;position:absolute;left:0;bottom:54px;width:280px;max-width:86vw;background:#fff;border-radius:16px;padding:14px;box-shadow:0 16px 40px rgba(15,23,42,.20);border:1px solid #e2e8f0}
+#limes-exam-menu{display:none;position:absolute;left:0;bottom:54px;width:310px;max-width:88vw;max-height:74vh;overflow-y:auto;background:#fff;border-radius:18px;padding:14px;box-shadow:0 18px 46px rgba(15,23,42,.24);border:1px solid #e2e8f0}
 #limes-exam-menu.open{display:block}
-#limes-exam-menu h4{margin:0 0 10px;font-size:15px;color:#1e3a8a}
-#limes-exam-menu .lv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-#limes-exam-menu a.lv-item{display:block;text-decoration:none;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;color:#0f172a;font-size:13px;font-weight:600;transition:all .15s}
+#limes-exam-menu .sec-title{margin:10px 0 6px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#3e62ad}
+#limes-exam-menu .sec-title:first-child{margin-top:0}
+#limes-exam-menu .lv-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}
+#limes-exam-menu a.lv-item{display:block;text-decoration:none;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:7px 10px;color:#0f172a;font-size:12.5px;font-weight:600;transition:all .15s}
 #limes-exam-menu a.lv-item:hover{background:#eff6ff;border-color:#3b82f6;color:#1d4ed8}
-#limes-exam-menu a.lv-all{display:block;text-align:center;text-decoration:none;background:#3e62ad;color:#fff;border-radius:10px;padding:9px;font-size:13px;font-weight:700}
+#limes-exam-menu a.lv-featured{display:flex;align-items:center;justify-content:space-between;text-decoration:none;background:linear-gradient(135deg,#eff6ff,#f0fdf4);border:1px solid #bfdbfe;border-radius:11px;padding:9px 12px;color:#1e3a8a;font-size:13px;font-weight:700;margin-bottom:7px;transition:all .15s}
+#limes-exam-menu a.lv-featured:hover{border-color:#3e62ad;transform:translateX(2px)}
+#limes-exam-menu a.lv-all{display:block;text-align:center;text-decoration:none;background:#3e62ad;color:#fff;border-radius:10px;padding:8px;font-size:12.5px;font-weight:700}
 #gems-eco-bot{position:fixed;right:18px;bottom:18px;z-index:9995;font-family:system-ui,-apple-system,sans-serif}
 #gems-eco-trigger{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #3e62ad;border-radius:9999px;padding:6px 14px 6px 6px;cursor:pointer;box-shadow:0 10px 28px rgba(30,58,138,.28);animation:gemsPulse 2.8s infinite;transition:transform .18s ease}
 #gems-eco-trigger:hover{transform:translateY(-2px)}
@@ -63,7 +69,7 @@ button[aria-label*="Trợ lý"],button[aria-label*="chat"],button[title*="Trợ 
 #gems-eco-send:disabled{opacity:.55;cursor:not-allowed}
 </style>`;
 
-const API_BRIDGE = `<script>(function(){var API="${API_ORIGIN}",DDKH="${DDKH_API}",BP="${BASE_PATH}",EXAM="${EXAM_ORIGIN}",LOGO=BP+"/images/logo-vien-nghien-cuu.png";
+const API_BRIDGE = `<script>(function(){var API="${API_ORIGIN}",DDKH="${DDKH_API}",BP="${BASE_PATH}",EXAM="${EXAM_ORIGIN}",KY="${KYYEU_ORIGIN}",DD="${DDKH_ORIGIN}",LOGO=BP+"/images/logo-vien-nghien-cuu.png";
 var rewriteApi=function(u){if(typeof u!=="string")return u;if(u.indexOf("/api/")===0)return API+u;if(u.indexOf(BP+"/api/")===0)return API+u.slice(BP.length);return u;};
 var origFetch=window.fetch;window.fetch=function(input,init){try{var u=typeof input==="string"?input:(input&&input.url)||"";var n=rewriteApi(u);if(n!==u)input=typeof input==="string"?n:new Request(n,input);}catch(e){}return origFetch.call(this,input,init);};
 var origOpen=window.open;window.open=function(url,target,feats){return origOpen.call(this,rewriteApi(url),target,feats);};
@@ -80,7 +86,16 @@ window.addEventListener("DOMContentLoaded",function(){
   }
   if(!document.getElementById("limes-exam-fab")){
     var fab=document.createElement("div");fab.id="limes-exam-fab";
-    fab.innerHTML='<div id="limes-exam-menu"><h4>Hệ Thống Thi LIMES</h4><div class="lv-grid"><a class="lv-item" href="'+EXAM+'/level-1/" target="_blank">Level 1</a><a class="lv-item" href="'+EXAM+'/level-2/" target="_blank">Level 2</a><a class="lv-item" href="'+EXAM+'/level-3/" target="_blank">Level 3</a><a class="lv-item" href="'+EXAM+'/level-4/" target="_blank">Level 4</a><a class="lv-item" href="'+EXAM+'/level-5/" target="_blank">Level 5</a><a class="lv-item" href="'+EXAM+'/level-6/" target="_blank">Level 6</a></div><a class="lv-all" href="'+EXAM+'/" target="_blank">Mở Cổng Thi Đầy Đủ →</a></div><button id="limes-exam-btn" type="button">🎓 Thi Tốt Nghiệp</button>';
+    fab.innerHTML='<div id="limes-exam-menu">'
+      +'<div class="sec-title">📖 Sách Kỷ Yếu 3D GEMS</div>'
+      +'<a class="lv-featured" href="'+KY+'/" target="_blank"><span>Mở Sách Kỷ Yếu 3D</span><span>→</span></a>'
+      +'<div class="lv-grid"><a class="lv-item" href="'+KY+'/hoc-vien/" target="_blank">Cổng Học Viên</a><a class="lv-item" href="'+KY+'/tu-cap-nhat.html" target="_blank">Cập Nhật Hồ Sơ</a><a class="lv-item" href="'+KY+'/HocVien/K01/" target="_blank">Khóa K01</a><a class="lv-item" href="'+KY+'/HocVien/K02/" target="_blank">Khóa K02</a></div>'
+      +'<div class="sec-title">🥗 Dinh Dưỡng Khoa Học</div>'
+      +'<a class="lv-featured" href="'+DD+'/" target="_blank"><span>Vào Khóa Học Dinh Dưỡng</span><span>→</span></a>'
+      +'<div class="sec-title">🎓 Hệ Thống Thi Tốt Nghiệp</div>'
+      +'<div class="lv-grid"><a class="lv-item" href="'+EXAM+'/level-1/" target="_blank">Level 1</a><a class="lv-item" href="'+EXAM+'/level-2/" target="_blank">Level 2</a><a class="lv-item" href="'+EXAM+'/level-3/" target="_blank">Level 3</a><a class="lv-item" href="'+EXAM+'/level-4/" target="_blank">Level 4</a><a class="lv-item" href="'+EXAM+'/level-5/" target="_blank">Level 5</a><a class="lv-item" href="'+EXAM+'/level-6/" target="_blank">Level 6</a></div>'
+      +'<a class="lv-all" href="'+EXAM+'/" target="_blank">Mở Cổng Thi Đầy Đủ →</a>'
+      +'</div><button id="limes-exam-btn" type="button">✨ Kỷ Yếu &amp; Thi GEMS</button>';
     document.body.appendChild(fab);
     document.getElementById("limes-exam-btn").addEventListener("click",function(){document.getElementById("limes-exam-menu").classList.toggle("open");});
   }
@@ -163,4 +178,4 @@ copyDir(SRC_DIR, OUT_DIR);
 fs.writeFileSync(path.join(OUT_DIR, ".nojekyll"), "", "utf8");
 walk(OUT_DIR);
 fs.copyFileSync(path.join(OUT_DIR, "index.html"), path.join(OUT_DIR, "404.html"));
-console.log("Prepared _gh_pages/ with Tro Ly He Sinh Thai GEMS (Logo Vien + DDKH AI) OK");
+console.log("Prepared _gh_pages/ with Ky Yeu 3D + Dinh Duong + He Thong Thi OK");
