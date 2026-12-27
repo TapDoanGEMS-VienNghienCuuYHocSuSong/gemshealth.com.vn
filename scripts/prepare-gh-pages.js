@@ -6,6 +6,7 @@ const API_ORIGIN = "https://gemshealth-platform-112829855860.asia-southeast1.run
 const DDKH_API = "https://gems-ddkh-api-112829855860.asia-southeast1.run.app/";
 const ORG_PAGES = "https://tapdoangems-viennghiencuuyhocsusong.github.io";
 const EXAM_ORIGIN = ORG_PAGES + "/HeThongThi";
+const SUGIA_ORIGIN = ORG_PAGES + "/ThiSuGiaGEMS";
 const KYYEU_ORIGIN = ORG_PAGES + "/KyYeu";
 const DDKH_ORIGIN = ORG_PAGES + "/DinhDuongKhoaHoc";
 const SRC_DIR = path.join(__dirname, "..", "web");
@@ -13,9 +14,7 @@ const OUT_DIR = path.join(__dirname, "..", "_gh_pages");
 
 const ANIMATED_BG_STYLE = `<style id="gems-motion-bg-css">
 html{font-size:16px !important}
-body{overflow-x:hidden !important}
-@media (min-width:1280px){body{zoom:1.35}}
-@media (min-width:900px) and (max-width:1279px){body{zoom:1.18}}
+body{overflow-x:hidden !important;transition:zoom .15s ease}
 @keyframes gemsDrift1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vw,4vh,0) scale(1.12)}}
 @keyframes gemsDrift2{0%,100%{transform:translate3d(0,0,0) scale(1.05)}50%{transform:translate3d(-7vw,-5vh,0) scale(0.95)}}
 @keyframes gemsDrift3{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4vw,-6vh,0) scale(1.08)}}
@@ -28,27 +27,42 @@ body{overflow-x:hidden !important}
 #gems-ambient-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
 body>div,main,header,nav,section,footer{position:relative;z-index:1}
 button[aria-label*="Trợ lý"],button[aria-label*="chat"],button[title*="Trợ lý"]{display:none !important}
-#limes-exam-fab{position:fixed;left:18px;bottom:18px;z-index:9990;font-family:system-ui,-apple-system,sans-serif}
-#limes-exam-btn{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#3e62ad,#1d4ed8);color:#fff;border:2px solid rgba(255,255,255,.88);border-radius:9999px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(30,64,175,.32);transition:transform .18s ease,box-shadow .18s ease}
-#limes-exam-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(30,64,175,.42)}
-#limes-exam-menu{display:none;position:absolute;left:0;bottom:54px;width:310px;max-width:88vw;max-height:74vh;overflow-y:auto;background:#fff;border-radius:18px;padding:14px;box-shadow:0 18px 46px rgba(15,23,42,.24);border:1px solid #e2e8f0}
+#gems-zoom-ctrl{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9992;display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border:1.5px solid #cbd5e1;border-radius:9999px;padding:4px 8px;box-shadow:0 8px 24px rgba(15,23,42,.18);font-family:system-ui,-apple-system,sans-serif}
+#gems-zoom-ctrl button{border:0;background:#eff6ff;color:#1e3a8a;border-radius:9999px;height:26px;min-width:28px;padding:0 8px;font-size:12px;font-weight:800;cursor:pointer;transition:background .15s}
+#gems-zoom-ctrl button:hover{background:#3e62ad;color:#fff}
+#gems-zoom-pct{font-size:12px;font-weight:700;color:#0f172a;min-width:44px;text-align:center}
+#gems-course-exam-hub{max-width:1120px;margin:28px auto;padding:22px;background:rgba(255,255,255,.94);border:1.5px solid #bfdbfe;border-radius:20px;box-shadow:0 14px 36px rgba(30,58,138,.12);font-family:system-ui,-apple-system,sans-serif}
+#gems-course-exam-hub h2{margin:0 0 6px;font-size:20px;font-weight:800;color:#1e3a8a}
+#gems-course-exam-hub p.sub{margin:0 0 16px;font-size:13.5px;color:#475569}
+#gems-course-exam-hub .hub-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+#gems-course-exam-hub .hub-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:16px}
+#gems-course-exam-hub .hub-card h3{margin:0 0 8px;font-size:15px;font-weight:800;color:#0f172a}
+#gems-course-exam-hub .hub-card p{margin:0 0 12px;font-size:12.5px;color:#475569;line-height:1.5}
+#gems-course-exam-hub .lv-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+#gems-course-exam-hub a.pill{display:block;text-align:center;text-decoration:none;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:7px 6px;color:#1e3a8a;font-size:12.5px;font-weight:700;transition:all .15s}
+#gems-course-exam-hub a.pill:hover{background:#3e62ad;color:#fff;border-color:#3e62ad}
+#gems-course-exam-hub a.cta{display:inline-block;text-decoration:none;background:linear-gradient(135deg,#3e62ad,#1d4ed8);color:#fff;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700}
+#gems-course-exam-hub a.cta.gold{background:linear-gradient(135deg,#b45309,#d97706)}
+#limes-exam-fab{position:fixed;left:16px;bottom:14px;z-index:9990;font-family:system-ui,-apple-system,sans-serif}
+#limes-exam-btn{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#3e62ad,#1d4ed8);color:#fff;border:2px solid rgba(255,255,255,.88);border-radius:9999px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(30,64,175,.32);transition:transform .18s ease}
+#limes-exam-btn:hover{transform:translateY(-2px)}
+#limes-exam-menu{display:none;position:absolute;left:0;bottom:52px;width:310px;max-width:88vw;max-height:74vh;overflow-y:auto;background:#fff;border-radius:18px;padding:14px;box-shadow:0 18px 46px rgba(15,23,42,.24);border:1px solid #e2e8f0}
 #limes-exam-menu.open{display:block}
-#limes-exam-menu .sec-title{margin:10px 0 6px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#3e62ad}
+#limes-exam-menu .sec-title{margin:10px 0 6px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#3e62ad}
 #limes-exam-menu .sec-title:first-child{margin-top:0}
 #limes-exam-menu .lv-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}
 #limes-exam-menu a.lv-item{display:block;text-decoration:none;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:7px 10px;color:#0f172a;font-size:12.5px;font-weight:600;transition:all .15s}
 #limes-exam-menu a.lv-item:hover{background:#eff6ff;border-color:#3b82f6;color:#1d4ed8}
-#limes-exam-menu a.lv-featured{display:flex;align-items:center;justify-content:space-between;text-decoration:none;background:linear-gradient(135deg,#eff6ff,#f0fdf4);border:1px solid #bfdbfe;border-radius:11px;padding:9px 12px;color:#1e3a8a;font-size:13px;font-weight:700;margin-bottom:7px;transition:all .15s}
-#limes-exam-menu a.lv-featured:hover{border-color:#3e62ad;transform:translateX(2px)}
+#limes-exam-menu a.lv-featured{display:flex;align-items:center;justify-content:space-between;text-decoration:none;background:linear-gradient(135deg,#eff6ff,#f0fdf4);border:1px solid #bfdbfe;border-radius:11px;padding:9px 12px;color:#1e3a8a;font-size:12.5px;font-weight:700;margin-bottom:7px}
 #limes-exam-menu a.lv-all{display:block;text-align:center;text-decoration:none;background:#3e62ad;color:#fff;border-radius:10px;padding:8px;font-size:12.5px;font-weight:700}
-#gems-eco-bot{position:fixed;right:18px;bottom:18px;z-index:9995;font-family:system-ui,-apple-system,sans-serif}
-#gems-eco-trigger{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #3e62ad;border-radius:9999px;padding:6px 14px 6px 6px;cursor:pointer;box-shadow:0 10px 28px rgba(30,58,138,.28);animation:gemsPulse 2.8s infinite;transition:transform .18s ease}
+#gems-eco-bot{position:fixed;right:16px;bottom:14px;z-index:9995;font-family:system-ui,-apple-system,sans-serif}
+#gems-eco-trigger{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #3e62ad;border-radius:9999px;padding:5px 14px 5px 5px;cursor:pointer;box-shadow:0 10px 28px rgba(30,58,138,.28);animation:gemsPulse 2.8s infinite;transition:transform .18s ease}
 #gems-eco-trigger:hover{transform:translateY(-2px)}
-#gems-eco-trigger img{width:42px;height:42px;border-radius:9999px;object-fit:contain;background:#fff;border:1px solid #e2e8f0;padding:2px}
+#gems-eco-trigger img{width:40px;height:40px;border-radius:9999px;object-fit:contain;background:#fff;border:1px solid #e2e8f0;padding:2px}
 #gems-eco-trigger .lbl{display:flex;flex-direction:column;text-align:left;line-height:1.2}
-#gems-eco-trigger .lbl b{font-size:13px;color:#1e3a8a}
-#gems-eco-trigger .lbl span{font-size:11px;color:#16a34a;font-weight:600}
-#gems-eco-panel{display:none;position:absolute;right:0;bottom:66px;width:360px;max-width:92vw;height:480px;max-height:72vh;background:#fff;border-radius:18px;box-shadow:0 20px 55px rgba(15,23,42,.26);border:1px solid #cbd5e1;overflow:hidden;flex-direction:column}
+#gems-eco-trigger .lbl b{font-size:12.5px;color:#1e3a8a}
+#gems-eco-trigger .lbl span{font-size:10.5px;color:#16a34a;font-weight:600}
+#gems-eco-panel{display:none;position:absolute;right:0;bottom:62px;width:360px;max-width:92vw;height:470px;max-height:70vh;background:#fff;border-radius:18px;box-shadow:0 20px 55px rgba(15,23,42,.26);border:1px solid #cbd5e1;overflow:hidden;flex-direction:column}
 #gems-eco-panel.open{display:flex}
 #gems-eco-head{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#1e3a8a,#3e62ad);color:#fff;padding:12px 14px}
 #gems-eco-head .brand{display:flex;align-items:center;gap:10px}
@@ -69,33 +83,65 @@ button[aria-label*="Trợ lý"],button[aria-label*="chat"],button[title*="Trợ 
 #gems-eco-send:disabled{opacity:.55;cursor:not-allowed}
 </style>`;
 
-const API_BRIDGE = `<script>(function(){var API="${API_ORIGIN}",DDKH="${DDKH_API}",BP="${BASE_PATH}",EXAM="${EXAM_ORIGIN}",KY="${KYYEU_ORIGIN}",DD="${DDKH_ORIGIN}",LOGO=BP+"/images/logo-vien-nghien-cuu.png";
+const API_BRIDGE = `<script>(function(){var API="${API_ORIGIN}",DDKH="${DDKH_API}",BP="${BASE_PATH}",EXAM="${EXAM_ORIGIN}",SUGIA="${SUGIA_ORIGIN}",KY="${KYYEU_ORIGIN}",DD="${DDKH_ORIGIN}",LOGO=BP+"/images/logo-vien-nghien-cuu.png";
 var rewriteApi=function(u){if(typeof u!=="string")return u;if(u.indexOf("/api/")===0)return API+u;if(u.indexOf(BP+"/api/")===0)return API+u.slice(BP.length);return u;};
 var origFetch=window.fetch;window.fetch=function(input,init){try{var u=typeof input==="string"?input:(input&&input.url)||"";var n=rewriteApi(u);if(n!==u)input=typeof input==="string"?n:new Request(n,input);}catch(e){}return origFetch.call(this,input,init);};
 var origOpen=window.open;window.open=function(url,target,feats){return origOpen.call(this,rewriteApi(url),target,feats);};
 document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"";if(h.indexOf("/api/")===0){ev.preventDefault();ev.stopPropagation();window.location.href=API+h;return;}if(h.indexOf("/")===0&&h.indexOf("//")!==0&&h.indexOf(BP+"/")!==0&&h!==BP){ev.preventDefault();ev.stopPropagation();window.location.href=BP+h;}},true);
 var fixImg=function(el){if(!el||!el.getAttribute)return;var s=el.getAttribute("src")||"";if(s.indexOf("/")===0&&s.indexOf("//")!==0&&s.indexOf(BP+"/")!==0){el.setAttribute("src",BP+s);}};
-var hideOldChat=function(){document.querySelectorAll("button").forEach(function(b){if(b.closest("#gems-eco-bot")||b.closest("#limes-exam-fab"))return;var st=window.getComputedStyle(b);if(st.position==="fixed"&&parseInt(st.right||999,10)<40&&parseInt(st.bottom||999,10)<40){b.style.display="none";}});};
+var hideOldChat=function(){document.querySelectorAll("button").forEach(function(b){if(b.closest("#gems-eco-bot")||b.closest("#limes-exam-fab")||b.closest("#gems-zoom-ctrl"))return;var st=window.getComputedStyle(b);if(st.position==="fixed"&&parseInt(st.right||999,10)<40&&parseInt(st.bottom||999,10)<40){b.style.display="none";}});};
 new MutationObserver(function(ms){hideOldChat();ms.forEach(function(m){if(m.type==="attributes"&&m.target.tagName==="IMG")fixImg(m.target);if(m.addedNodes)m.addedNodes.forEach(function(n){if(n.tagName==="IMG")fixImg(n);else if(n.querySelectorAll)n.querySelectorAll("img").forEach(fixImg);});});}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});
 window.addEventListener("DOMContentLoaded",function(){
   hideOldChat();
+  var defZoom=window.innerWidth>=1200?160:(window.innerWidth>=820?125:105);
+  var curZoom=parseInt(localStorage.getItem("gems_ui_zoom")||defZoom,10);
+  if(isNaN(curZoom)||curZoom<80||curZoom>240)curZoom=defZoom;
+  var applyZoom=function(z){
+    curZoom=Math.max(80,Math.min(240,z));
+    document.body.style.zoom=(curZoom/100);
+    localStorage.setItem("gems_ui_zoom",String(curZoom));
+    var lbl=document.getElementById("gems-zoom-pct");
+    if(lbl)lbl.textContent=curZoom+"%";
+  };
+  applyZoom(curZoom);
+  if(!document.getElementById("gems-zoom-ctrl")){
+    var zc=document.createElement("div");zc.id="gems-zoom-ctrl";
+    zc.innerHTML='<button id="gz-minus" type="button" title="Thu nhỏ">A−</button><span id="gems-zoom-pct">'+curZoom+'%</span><button id="gz-plus" type="button" title="Phóng to">A+</button><button id="gz-reset" type="button" title="Mặc định">↺</button>';
+    document.body.appendChild(zc);
+    document.getElementById("gz-minus").addEventListener("click",function(){applyZoom(curZoom-10);});
+    document.getElementById("gz-plus").addEventListener("click",function(){applyZoom(curZoom+10);});
+    document.getElementById("gz-reset").addEventListener("click",function(){localStorage.removeItem("gems_ui_zoom");applyZoom(defZoom);});
+  }
   if(!document.getElementById("gems-ambient-bg")){
     var bg=document.createElement("div");bg.id="gems-ambient-bg";bg.innerHTML='<div class="gems-orb orb-1"></div><div class="gems-orb orb-2"></div><div class="gems-orb orb-3"></div><canvas id="gems-ambient-canvas"></canvas>';document.body.insertBefore(bg,document.body.firstChild);
     var c=document.getElementById("gems-ambient-canvas");
     if(c){var ctx=c.getContext("2d"),W,H,pts=[];var resize=function(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;};resize();window.addEventListener("resize",resize);for(var i=0;i<36;i++)pts.push({x:Math.random()*W,y:Math.random()*H,r:1.5+Math.random()*3.2,vx:(Math.random()-.5)*0.45,vy:-0.15-Math.random()*0.4,a:0.25+Math.random()*0.45});var tick=function(){ctx.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.y<-10){p.y=H+10;p.x=Math.random()*W;}if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba(62,98,173,"+p.a+")";ctx.fill();}requestAnimationFrame(tick);};tick();}
   }
+  var pth=window.location.pathname.toLowerCase();
+  if((pth.indexOf("/elearning")!==-1||pth.indexOf("/learn")!==-1)&&!document.getElementById("gems-course-exam-hub")){
+    var sec=document.createElement("section");sec.id="gems-course-exam-hub";
+    sec.innerHTML='<h2>🎓 Trung Tâm Thi &amp; Chứng Nhận — Hệ Sinh Thái GEMS</h2><p class="sub">Đồng bộ trực tiếp Hệ Thống Thi Tốt Nghiệp của Viện Nghiên Cứu Y Học Sự Sống (Level 1–6) và Bài Thi Cuối Khóa Sứ Giả GEMS.</p>'
+      +'<div class="hub-cols">'
+      +'<div class="hub-card"><h3>🏛️ Hệ Thống Thi Tốt Nghiệp Của Viện</h3><p>Dành cho học viên các cấp độ từ Level 1 đến Level 6, tự động chấm điểm và xét cấp Giấy Chứng Nhận.</p><div class="lv-pills"><a class="pill" href="'+EXAM+'/level-1/" target="_blank">Level 1</a><a class="pill" href="'+EXAM+'/level-2/" target="_blank">Level 2</a><a class="pill" href="'+EXAM+'/level-3/" target="_blank">Level 3</a><a class="pill" href="'+EXAM+'/level-4/" target="_blank">Level 4</a><a class="pill" href="'+EXAM+'/level-5/" target="_blank">Level 5</a><a class="pill" href="'+EXAM+'/level-6/" target="_blank">Level 6</a></div><a class="cta" href="'+EXAM+'/" target="_blank">Mở Cổng Thi Của Viện →</a></div>'
+      +'<div class="hub-card"><h3>🌟 Bài Thi Cuối Khóa Sứ Giả GEMS</h3><p>Cổng thi chính thức dành cho Sứ Giả GEMS – Lan Tỏa Giá Trị, đối chiếu dữ liệu thời gian thực và cấp chứng nhận.</p><a class="cta gold" href="'+SUGIA+'/" target="_blank">Vào Thi Sứ Giả GEMS →</a></div>'
+      +'<div class="hub-card"><h3>🥗 Khóa Học Dinh Dưỡng Khoa Học</h3><p>Học trực tuyến, tra cứu tài liệu khoa học, hỏi đáp AI 24/7 và nhận giấy chứng nhận hoàn thành khóa học.</p><a class="cta" href="'+DD+'/" target="_blank">Vào Cổng Dinh Dưỡng Khoa Học →</a></div>'
+      +'</div>';
+    var hostEl=document.querySelector("main")||document.body;
+    hostEl.appendChild(sec);
+  }
   if(!document.getElementById("limes-exam-fab")){
     var fab=document.createElement("div");fab.id="limes-exam-fab";
     fab.innerHTML='<div id="limes-exam-menu">'
+      +'<div class="sec-title">🎓 Hệ Thống Thi Của Viện &amp; Sứ Giả</div>'
+      +'<a class="lv-featured" href="'+SUGIA+'/" target="_blank"><span>🌟 Thi Sứ Giả GEMS</span><span>→</span></a>'
+      +'<div class="lv-grid"><a class="lv-item" href="'+EXAM+'/level-1/" target="_blank">Thi Viện · Level 1</a><a class="lv-item" href="'+EXAM+'/level-2/" target="_blank">Thi Viện · Level 2</a><a class="lv-item" href="'+EXAM+'/level-3/" target="_blank">Thi Viện · Level 3</a><a class="lv-item" href="'+EXAM+'/level-4/" target="_blank">Thi Viện · Level 4</a><a class="lv-item" href="'+EXAM+'/level-5/" target="_blank">Thi Viện · Level 5</a><a class="lv-item" href="'+EXAM+'/level-6/" target="_blank">Thi Viện · Level 6</a></div>'
+      +'<a class="lv-all" href="'+EXAM+'/" target="_blank">Mở Cổng Thi Viện Đầy Đủ →</a>'
       +'<div class="sec-title">📖 Sách Kỷ Yếu 3D GEMS</div>'
       +'<a class="lv-featured" href="'+KY+'/" target="_blank"><span>Mở Sách Kỷ Yếu 3D</span><span>→</span></a>'
       +'<div class="lv-grid"><a class="lv-item" href="'+KY+'/hoc-vien/" target="_blank">Cổng Học Viên</a><a class="lv-item" href="'+KY+'/tu-cap-nhat.html" target="_blank">Cập Nhật Hồ Sơ</a><a class="lv-item" href="'+KY+'/HocVien/K01/" target="_blank">Khóa K01</a><a class="lv-item" href="'+KY+'/HocVien/K02/" target="_blank">Khóa K02</a></div>'
       +'<div class="sec-title">🥗 Dinh Dưỡng Khoa Học</div>'
       +'<a class="lv-featured" href="'+DD+'/" target="_blank"><span>Vào Khóa Học Dinh Dưỡng</span><span>→</span></a>'
-      +'<div class="sec-title">🎓 Hệ Thống Thi Tốt Nghiệp</div>'
-      +'<div class="lv-grid"><a class="lv-item" href="'+EXAM+'/level-1/" target="_blank">Level 1</a><a class="lv-item" href="'+EXAM+'/level-2/" target="_blank">Level 2</a><a class="lv-item" href="'+EXAM+'/level-3/" target="_blank">Level 3</a><a class="lv-item" href="'+EXAM+'/level-4/" target="_blank">Level 4</a><a class="lv-item" href="'+EXAM+'/level-5/" target="_blank">Level 5</a><a class="lv-item" href="'+EXAM+'/level-6/" target="_blank">Level 6</a></div>'
-      +'<a class="lv-all" href="'+EXAM+'/" target="_blank">Mở Cổng Thi Đầy Đủ →</a>'
-      +'</div><button id="limes-exam-btn" type="button">✨ Kỷ Yếu &amp; Thi GEMS</button>';
+      +'</div><button id="limes-exam-btn" type="button">✨ Thi &amp; Kỷ Yếu GEMS</button>';
     document.body.appendChild(fab);
     document.getElementById("limes-exam-btn").addEventListener("click",function(){document.getElementById("limes-exam-menu").classList.toggle("open");});
   }
@@ -178,4 +224,4 @@ copyDir(SRC_DIR, OUT_DIR);
 fs.writeFileSync(path.join(OUT_DIR, ".nojekyll"), "", "utf8");
 walk(OUT_DIR);
 fs.copyFileSync(path.join(OUT_DIR, "index.html"), path.join(OUT_DIR, "404.html"));
-console.log("Prepared _gh_pages/ with Ky Yeu 3D + Dinh Duong + He Thong Thi OK");
+console.log("Prepared _gh_pages/ with Course Exam Hub (Vien + Su Gia) + Interactive Zoom OK");
