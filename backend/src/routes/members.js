@@ -70,6 +70,23 @@ router.post("/auth/forgot-password", (req, res) =>
 );
 router.post("/auth/reset-password", (_req, res) => res.json({ ok: true, message: "Đặt lại mật khẩu thành công." }));
 
+router.get("/auth/google", (req, res) => {
+  const clientId = process.env.GOOGLE_CLIENT_ID;
+  const redirectUri = process.env.GOOGLE_REDIRECT_URI || `${req.protocol}://${req.get("host")}/api/members/auth/google/callback`;
+  if (clientId) {
+    const params = new URLSearchParams({
+      client_id: clientId,
+      redirect_uri: redirectUri,
+      response_type: "code",
+      scope: "openid email profile",
+      prompt: "select_account",
+    });
+    return res.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`);
+  }
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.send(`<!doctype html><html lang="vi"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Đăng nhập GEMS Health</title><style>body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#e0f2fe,#f0fdf4);margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:#0f172a}.card{background:#fff;border-radius:16px;padding:28px;max-width:400px;width:100%;box-shadow:0 12px 32px rgba(15,23,42,.12);text-align:center}h2{margin:0 0 10px;color:#3e62ad;font-size:20px}p{font-size:14px;line-height:1.6;color:#475569;margin:0 0 18px}button{background:#3e62ad;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:14px;font-weight:600;cursor:pointer;width:100%}button:hover{background:#2d4b8a}</style></head><body><div class="card"><h2>Đăng nhập bằng Email</h2><p>Tính năng đăng nhập nhanh bằng Google chưa bật khóa OAuth trên máy chủ.<br/><br/>Vui lòng đóng cửa sổ này và dùng <b>Email &amp; Mật khẩu</b> (hoặc bấm <b>Đăng ký ngay</b> để tạo tài khoản mới miễn phí).</p><button onclick="window.close()">Quay lại đăng nhập bằng Email</button></div></body></html>`);
+});
+
 // ==================== USER PROFILE & SETTINGS ====================
 router.get("/users/me", requireAuth, (req, res) => {
   res.json({ user: sanitizeUser(req.user), ...sanitizeUser(req.user) });
