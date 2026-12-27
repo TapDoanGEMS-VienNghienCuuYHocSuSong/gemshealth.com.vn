@@ -6,7 +6,28 @@ const API_ORIGIN = "https://gemshealth-platform-112829855860.asia-southeast1.run
 const SRC_DIR = path.join(__dirname, "..", "web");
 const OUT_DIR = path.join(__dirname, "..", "_gh_pages");
 
-const API_BRIDGE = `<script>(function(){var API="${API_ORIGIN}",BP="${BASE_PATH}";var origFetch=window.fetch;window.fetch=function(input,init){try{var u=typeof input==="string"?input:(input&&input.url)||"";if(u.indexOf("/api/")===0){var n=API+u;input=typeof input==="string"?n:new Request(n,input);}else if(u.indexOf(BP+"/api/")===0){var n2=API+u.slice(BP.length);input=typeof input==="string"?n2:new Request(n2,input);}}catch(e){}return origFetch.call(this,input,init);};document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"";if(h.indexOf("/")===0&&h.indexOf("//")!==0&&h.indexOf(BP+"/")!==0&&h!==BP&&h.indexOf("/api/")!==0){ev.preventDefault();ev.stopPropagation();window.location.href=BP+h;}},true);var fixImg=function(el){if(!el||!el.getAttribute)return;var s=el.getAttribute("src")||"";if(s.indexOf("/")===0&&s.indexOf("//")!==0&&s.indexOf(BP+"/")!==0){el.setAttribute("src",BP+s);}};new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==="attributes"&&m.target.tagName==="IMG")fixImg(m.target);if(m.addedNodes)m.addedNodes.forEach(function(n){if(n.tagName==="IMG")fixImg(n);else if(n.querySelectorAll)n.querySelectorAll("img").forEach(fixImg);});});}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});})();</script>`;
+const ANIMATED_BG_STYLE = `<style id="gems-motion-bg-css">
+@keyframes gemsDrift1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vw,4vh,0) scale(1.12)}}
+@keyframes gemsDrift2{0%,100%{transform:translate3d(0,0,0) scale(1.05)}50%{transform:translate3d(-7vw,-5vh,0) scale(0.95)}}
+@keyframes gemsDrift3{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4vw,-6vh,0) scale(1.08)}}
+#gems-ambient-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 20% 20%,rgba(224,242,254,0.55),transparent 55%),radial-gradient(circle at 80% 80%,rgba(209,250,229,0.45),transparent 55%)}
+#gems-ambient-bg .gems-orb{position:absolute;border-radius:9999px;filter:blur(70px);opacity:.42;will-change:transform}
+#gems-ambient-bg .orb-1{width:42vw;height:42vw;max-width:560px;max-height:560px;top:-12%;left:-8%;background:radial-gradient(circle,#38bdf8,#3e62ad);animation:gemsDrift1 18s ease-in-out infinite}
+#gems-ambient-bg .orb-2{width:38vw;height:38vw;max-width:500px;max-height:500px;bottom:-14%;right:-6%;background:radial-gradient(circle,#34d399,#0ea5e9);animation:gemsDrift2 22s ease-in-out infinite}
+#gems-ambient-bg .orb-3{width:28vw;height:28vw;max-width:380px;max-height:380px;top:35%;left:52%;background:radial-gradient(circle,#fde68a,#93c5fd);opacity:.30;animation:gemsDrift3 26s ease-in-out infinite}
+#gems-ambient-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+body>div,main,header,nav,section,footer{position:relative;z-index:1}
+</style>`;
+
+const API_BRIDGE = `<script>(function(){var API="${API_ORIGIN}",BP="${BASE_PATH}";
+var rewriteApi=function(u){if(typeof u!=="string")return u;if(u.indexOf("/api/")===0)return API+u;if(u.indexOf(BP+"/api/")===0)return API+u.slice(BP.length);return u;};
+var origFetch=window.fetch;window.fetch=function(input,init){try{var u=typeof input==="string"?input:(input&&input.url)||"";var n=rewriteApi(u);if(n!==u)input=typeof input==="string"?n:new Request(n,input);}catch(e){}return origFetch.call(this,input,init);};
+var origOpen=window.open;window.open=function(url,target,feats){return origOpen.call(this,rewriteApi(url),target,feats);};
+document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"";if(h.indexOf("/api/")===0){ev.preventDefault();ev.stopPropagation();window.location.href=API+h;return;}if(h.indexOf("/")===0&&h.indexOf("//")!==0&&h.indexOf(BP+"/")!==0&&h!==BP){ev.preventDefault();ev.stopPropagation();window.location.href=BP+h;}},true);
+var fixImg=function(el){if(!el||!el.getAttribute)return;var s=el.getAttribute("src")||"";if(s.indexOf("/")===0&&s.indexOf("//")!==0&&s.indexOf(BP+"/")!==0){el.setAttribute("src",BP+s);}};
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==="attributes"&&m.target.tagName==="IMG")fixImg(m.target);if(m.addedNodes)m.addedNodes.forEach(function(n){if(n.tagName==="IMG")fixImg(n);else if(n.querySelectorAll)n.querySelectorAll("img").forEach(fixImg);});});}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});
+window.addEventListener("DOMContentLoaded",function(){if(document.getElementById("gems-ambient-bg"))return;var bg=document.createElement("div");bg.id="gems-ambient-bg";bg.innerHTML='<div class="gems-orb orb-1"></div><div class="gems-orb orb-2"></div><div class="gems-orb orb-3"></div><canvas id="gems-ambient-canvas"></canvas>';document.body.insertBefore(bg,document.body.firstChild);var c=document.getElementById("gems-ambient-canvas");if(!c)return;var ctx=c.getContext("2d"),W,H,pts=[];var resize=function(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;};resize();window.addEventListener("resize",resize);for(var i=0;i<36;i++)pts.push({x:Math.random()*W,y:Math.random()*H,r:1.5+Math.random()*3.2,vx:(Math.random()-.5)*0.45,vy:-0.15-Math.random()*0.4,a:0.25+Math.random()*0.45});var tick=function(){ctx.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.y<-10){p.y=H+10;p.x=Math.random()*W;}if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba(62,98,173,"+p.a+")";ctx.fill();}requestAnimationFrame(tick);};tick();});
+})();</script>`;
 
 function copyDir(src, dst) {
   fs.mkdirSync(dst, { recursive: true });
@@ -37,7 +58,7 @@ function patchJs(filePath) {
 function patchHtml(filePath) {
   let html = fs.readFileSync(filePath, "utf8");
   html = html.replace(/(href|src|poster)="(\/(?:_next|images|uploads|logo\.png|favicon\.ico|manifest\.json)[^"]*)"/g, `$1="${BASE_PATH}$2"`);
-  html = html.replace(/href="(\/(?!gemshealth\.com\.vn\/|api\/|\/)[^"]*)"/g, (m, p1) => {
+  html = html.replace(/href="(\/(?!gemshealth\.com\.vn\/|api\/|\/)[^"]*)"/g, (_m, p1) => {
     if (p1 === "/") return `href="${BASE_PATH}/"`;
     return `href="${BASE_PATH}${p1}"`;
   });
@@ -49,8 +70,8 @@ function patchHtml(filePath) {
       return `${BASE_PATH}/logo.png`;
     }
   });
-  if (!html.includes(API_ORIGIN) && html.includes("<head>")) {
-    html = html.replace("<head>", `<head>${API_BRIDGE}`);
+  if (!html.includes("gems-motion-bg-css") && html.includes("<head>")) {
+    html = html.replace("<head>", `<head>${ANIMATED_BG_STYLE}${API_BRIDGE}`);
   }
   fs.writeFileSync(filePath, html, "utf8");
 }
@@ -70,4 +91,4 @@ copyDir(SRC_DIR, OUT_DIR);
 fs.writeFileSync(path.join(OUT_DIR, ".nojekyll"), "", "utf8");
 walk(OUT_DIR);
 fs.copyFileSync(path.join(OUT_DIR, "index.html"), path.join(OUT_DIR, "404.html"));
-console.log("Prepared _gh_pages/ with CSS+JS+HTML+Nav+Img fixes OK");
+console.log("Prepared _gh_pages/ with Animated Background + API popup fix OK");
