@@ -1,0 +1,13 @@
+{
+  "name": "gemshealth-system",
+  "version": "2.0.0",
+  "private": true,
+  "description": "GEMS Health Full-Stack Production Package (Web + Admin + Backend API + Supabase + Cloud Run)",
+  "scripts": {
+    "start": "node server.js",
+    "start:unified": "node cloud-entry.js",
+    "start:proxy": "node server.js --proxy",
+    "install:backend": "cd backend && npm install",
+    "init:supabase": "node backend/scripts/init-supabase.js"
+  }
+}
