@@ -101,7 +101,10 @@ button[aria-label*="Trợ lý"],button[aria-label*="chat"],button[title*="Trợ 
 const API_BRIDGE = `<script>(function(){
 var API="${API_ORIGIN}",DDKH="${DDKH_API}",BP="${BASE_PATH}",EXAM="${EXAM_ORIGIN}",SUGIA="${SUGIA_ORIGIN}",KY="${KYYEU_ORIGIN}",DD="${DDKH_ORIGIN}",HB1="${HB1_ORIGIN}",HB2="${HB2_ORIGIN}",VOICE="${VOICE_ORIGIN}",YEP="${YEP_ORIGIN}";
 var LOGO_GEMS=BP+"/logo.png",LOGO_VIEN=BP+"/images/logo-vien-nghien-cuu.png";
-var rewriteApi=function(u){if(typeof u!=="string")return u;if(u.indexOf("/api/")===0)return API+u;if(u.indexOf(BP+"/api/")===0)return API+u.slice(BP.length);return u;};
+var fixRoute=function(u){if(typeof u==="string"&&u.indexOf("/")===0&&u.indexOf("//")!==0&&u.indexOf(BP+"/")!==0&&u!==BP&&u.indexOf("/api/")!==0)return BP+u;return u;};
+var origPush=history.pushState;history.pushState=function(s,t,u){return origPush.call(this,s,t,fixRoute(u));};
+var origRep=history.replaceState;history.replaceState=function(s,t,u){return origRep.call(this,s,t,fixRoute(u));};
+var rewriteApi=function(u){if(typeof u!=="string")return u;if(u.indexOf("/api/")===0)return API+u;if(u.indexOf(BP+"/api/")===0)return API+u.slice(BP.length);return fixRoute(u);};
 var origFetch=window.fetch;window.fetch=function(input,init){try{var u=typeof input==="string"?input:(input&&input.url)||"";var n=rewriteApi(u);if(n!==u)input=typeof input==="string"?n:new Request(n,input);}catch(e){}return origFetch.call(this,input,init);};
 var origOpen=window.open;window.open=function(url,target,feats){return origOpen.call(this,rewriteApi(url),target,feats);};
 document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"";if(h.indexOf("/api/")===0){ev.preventDefault();ev.stopPropagation();window.location.href=API+h;return;}if(h.indexOf("/")===0&&h.indexOf("//")!==0&&h.indexOf(BP+"/")!==0&&h!==BP){ev.preventDefault();ev.stopPropagation();window.location.href=BP+h;}},true);
