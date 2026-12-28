@@ -86,6 +86,10 @@ async function generateKnowledgeAndQuiz(video, courseTitle) {
   if (geminiKey) {
     try {
       const prompt = `Bạn là chuyên gia đào tạo của Viện Nghiên Cứu Y Học Sự Sống (LIMES × GEMS).
+NGUYÊN TẮC CHUẨN CHÁNH PHÁP (BẮT BUỘC):
+- Mọi nội dung tóm tắt kiến thức và câu hỏi trắc nghiệm PHẢI phù hợp với Kiến thức gốc Chánh pháp Đức Phật Thích Ca (Thư viện Chơn Như): Nhân Quả, Giới – Định – Tuệ, đạo đức không làm khổ mình khổ người, khoa học thực chứng.
+- TUYỆT ĐỐI loại bỏ, không đưa vào nội dung bất kỳ yếu tố mê tín dị đoan, bói toán, cúng sao giải hạn, bùa chú hay cầu xin tha lực nào.
+
 Dựa trên thông tin video bài giảng sau:
 - Khóa học: ${courseTitle}
 - Tiêu đề buổi học: ${video.title}
