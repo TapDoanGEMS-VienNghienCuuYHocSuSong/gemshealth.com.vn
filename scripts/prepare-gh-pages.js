@@ -143,12 +143,12 @@ window.addEventListener("load",function(){
     var pth=window.location.pathname.toLowerCase();
     var mountSection=function(id,cls,html){if(document.getElementById(id))return;var s=document.createElement("section");s.id=id;s.className="gems-sync-section "+cls;s.innerHTML=html;root.appendChild(s);};
 
-    // MUC EBOOK / THU VIEN -> 49 Sach Thu Vien Chon Nhu tu Supabase + Ky Yeu 3D
+    // MUC EBOOK / THU VIEN -> 49 Sach Chanh Phap Duc Phat Thich Ca (Thu Vien Chon Nhu) + Ky Yeu 3D
     if(pth.indexOf("/ebooks")!==-1||pth.indexOf("/library")!==-1){
       mountSection("gems-sync-chonnhu","gold-theme",
-        '<div class="gems-sync-head"><div class="h-brand"><img src="'+LOGO_VIEN+'" alt="LIMES"/><div><h2>📚 Thư Viện Ebook Chánh Pháp — 49 Tác Phẩm Thư Viện Chơn Như</h2><p>Toàn bộ 49 đầu sách Chánh pháp Đức Phật Thích Ca (Miễn phí 100%) đồng bộ trực tiếp từ Supabase</p></div></div><span class="gems-sync-badge">49 TÁC PHẨM CHƠN NHƯ</span></div>'
-        +'<input id="cn-search" type="text" placeholder="🔍 Tìm kiếm theo tên sách (ví dụ: Đường Về Xứ Phật, Đạo Đức Làm Người, 37 Phẩm...)" />'
-        +'<div class="gems-sync-grid" id="cn-books-grid">Đang tải 49 tác phẩm từ Supabase...</div>');
+        '<div class="gems-sync-head"><div class="h-brand"><img src="'+LOGO_VIEN+'" alt="LIMES"/><div><h2>☸️ Sách Chánh Pháp Đức Phật Thích Ca — 49 Tác Phẩm Thư Viện Chơn Như</h2><p>Kho sách Chánh pháp nguyên thủy (Nhân Quả · Giới – Định – Tuệ · Đạo Đức Làm Người · Bài Trừ Mê Tín) — Miễn phí 100%</p></div></div><span class="gems-sync-badge">49 SÁCH CHÁNH PHÁP</span></div>'
+        +'<input id="cn-search" type="text" placeholder="🔍 Tìm kiếm trong 49 sách Chánh Pháp (Đường Về Xứ Phật, Đạo Đức Làm Người, 37 Phẩm Trợ Đạo...)" />'
+        +'<div class="gems-sync-grid" id="cn-books-grid">Đang tải 49 tác phẩm Chánh Pháp từ Supabase...</div>');
 
       var modal=document.createElement("div");modal.id="cn-reader-bg";
       modal.innerHTML='<div id="cn-reader"><div id="cn-reader-head"><b id="cn-r-title">Đọc sách</b><div style="display:flex;gap:8px;align-items:center"><a id="cn-r-ext" class="gems-cta gold" href="#" target="_blank" style="padding:6px 12px;font-size:12px">Đọc toàn văn →</a><button id="cn-r-close" style="background:rgba(255,255,255,.2);border:0;color:#fff;width:30px;height:30px;border-radius:9999px;font-size:18px;cursor:pointer">×</button></div></div><div id="cn-reader-body"></div></div>';
@@ -233,8 +233,8 @@ window.addEventListener("load",function(){
       +'<a class="lv-featured" href="'+VOICE+'/" target="_blank"><span>🎙️ Lớp Học Luyện Giọng Nói</span><span>→</span></a>'
       +'<a class="lv-featured" href="'+SUGIA+'/" target="_blank"><span>🌟 Bài Thi Sứ Giả GEMS</span><span>→</span></a>'
       +'<div class="lv-grid"><a class="lv-item" href="'+EXAM+'/level-1/" target="_blank">Thi Viện · L1</a><a class="lv-item" href="'+EXAM+'/level-2/" target="_blank">Thi Viện · L2</a><a class="lv-item" href="'+EXAM+'/level-3/" target="_blank">Thi Viện · L3</a><a class="lv-item" href="'+EXAM+'/level-4/" target="_blank">Thi Viện · L4</a><a class="lv-item" href="'+EXAM+'/level-5/" target="_blank">Thi Viện · L5</a><a class="lv-item" href="'+EXAM+'/level-6/" target="_blank">Thi Viện · L6</a></div>'
-      +'<div class="sec-title">📖 Thư Viện &amp; Kỷ Yếu 3D</div>'
-      +'<a class="lv-featured" href="'+BP+'/ebooks/"><span>📚 49 Sách Thư Viện Chơn Như</span><span>→</span></a>'
+      +'<div class="sec-title">☸️ Sách Chánh Pháp &amp; Kỷ Yếu 3D</div>'
+      +'<a class="lv-featured" href="'+BP+'/ebooks/"><span>☸️ Sách Chánh Pháp Đức Phật Thích Ca (49)</span><span>→</span></a>'
       +'<a class="lv-featured" href="'+KY+'/" target="_blank"><span>📖 Sách Kỷ Yếu 3D GEMS</span><span>→</span></a>'
       +'<div class="sec-title">🏛️ Viện LIMES · Học Bổng &amp; Đại Sứ</div>'
       +'<div class="lv-grid"><a class="lv-item" href="'+HB1+'/" target="_blank">Học Bổng YHCT</a><a class="lv-item" href="'+HB2+'/" target="_blank">Học Bổng Toàn Phần</a><a class="lv-item" href="'+YEP+'/DaiSu/" target="_blank">Cổng Đại Sứ</a><a class="lv-item" href="'+YEP+'/" target="_blank">Sự Kiện YEP</a></div>'
@@ -280,6 +280,17 @@ function patchJs(filePath) {
   js = js.replace(/"\/images\//g, `"${BASE_PATH}/images/`);
   js = js.replace(/"\/logo\.png"/g, `"${BASE_PATH}/logo.png"`);
   js = js.replace(/"\/favicon\.ico"/g, `"${BASE_PATH}/favicon.ico"`);
+  // Rewrite Next.js router.push / Link / window.location internal routes inside JS bundles so subpage tabs & filters NEVER 404 on GitHub Pages
+  const ROUTE_PREFIXES = [
+    "ebooks", "library", "market", "shop", "elearning", "learn", "research",
+    "healthcare", "about", "contact", "faq", "partners", "login", "register",
+    "forgot-password", "reset-password", "profile", "account", "finance",
+    "cart", "orders", "payment", "notifications", "search", "settings",
+    "studio", "experts", "explore", "book-clubs", "challenges", "posts",
+    "topics", "wellness", "hop-tac", "policy", "privacy", "terms", "refund", "shipping"
+  ];
+  const rx = new RegExp(`(["'\`])\\/(${ROUTE_PREFIXES.join("|")})(?=[\\/?"'\`#])`, "g");
+  js = js.replace(rx, `$1${BASE_PATH}/$2`);
   fs.writeFileSync(filePath, js, "utf8");
 }
 
