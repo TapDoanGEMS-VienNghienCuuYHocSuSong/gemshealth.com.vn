@@ -10,6 +10,7 @@ const paymentsRoutes = require("./routes/payments");
 const affiliateRoutes = require("./routes/affiliate");
 const searchChatRoutes = require("./routes/searchChat");
 const adminRoutes = require("./routes/admin");
+const youtubeLmsRoutes = require("./routes/youtubeLms");
 
 const app = express();
 const PORT = Number(process.env.PORT || 8080);
@@ -53,6 +54,7 @@ app.use("/api/payments", paymentsRoutes);
 app.use("/api/affiliate", affiliateRoutes);
 app.use("/api", searchChatRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/lms", youtubeLmsRoutes);
 
 // 404 JSON handler
 app.use((req, res) => {
