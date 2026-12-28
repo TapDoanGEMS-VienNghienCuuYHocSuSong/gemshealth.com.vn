@@ -19,7 +19,7 @@ const OUT_DIR = path.join(__dirname, "..", "_gh_pages");
 const BRAND_STYLE = `<style id="gems-motion-bg-css">
 :root{--gems-navy:#0f295c;--gems-blue:#3e62ad;--gems-sky:#0ea5e9;--gems-gold:#c89b2b;--gems-gold-soft:#dab455;--gems-leaf:#16a34a}
 html{font-size:16px !important}
-body{overflow-x:hidden !important;padding-top:46px !important;transition:zoom .15s ease}
+body{overflow-x:hidden !important;transition:zoom .15s ease}
 @keyframes gemsDrift1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vw,4vh,0) scale(1.12)}}
 @keyframes gemsDrift2{0%,100%{transform:translate3d(0,0,0) scale(1.05)}50%{transform:translate3d(-7vw,-5vh,0) scale(0.95)}}
 @keyframes gemsDrift3{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4vw,-6vh,0) scale(1.08)}}
@@ -31,12 +31,6 @@ body{overflow-x:hidden !important;padding-top:46px !important;transition:zoom .1
 #gems-ambient-bg .orb-3{width:30vw;height:30vw;max-width:400px;max-height:400px;top:35%;left:52%;background:radial-gradient(circle,#fde68a,#dab455);opacity:.25;animation:gemsDrift3 26s ease-in-out infinite}
 #gems-ambient-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
 button[aria-label*="Trợ lý"],button[aria-label*="chat"],button[title*="Trợ lý"]{display:none !important}
-#gems-brand-ribbon{position:fixed;top:0;left:0;right:0;z-index:9980;background:linear-gradient(90deg,#0f295c 0%,#1e40af 45%,#0369a1 78%,#15803d 100%);color:#fff;padding:6px 16px;border-bottom:2.5px solid #dab455;box-shadow:0 4px 16px rgba(15,41,92,.18);font-family:system-ui,-apple-system,sans-serif}
-#gems-brand-ribbon .rb-in{max-width:1260px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#gems-brand-ribbon .rb-logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;font-size:12px;letter-spacing:.3px}
-#gems-brand-ribbon .rb-logo img{width:28px;height:28px;border-radius:9999px;background:#fff;padding:2px;object-fit:contain;border:1.5px solid #dab455}
-#gems-brand-ribbon .rb-slogan{text-align:center;font-size:11.5px;line-height:1.3;color:#f8fafc}
-#gems-brand-ribbon .rb-slogan b{color:#fde047;font-weight:800}
 .gems-sync-section{max-width:1160px;margin:26px auto;padding:24px;background:rgba(255,255,255,.95);border:1.5px solid #bfdbfe;border-top:4px solid #3e62ad;border-radius:22px;box-shadow:0 16px 40px rgba(15,41,92,.11);font-family:system-ui,-apple-system,sans-serif}
 .gems-sync-section.gold-theme{border-top-color:#c89b2b;background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(254,252,232,.94))}
 .gems-sync-section.water-theme{border-top-color:#0284c7;background:linear-gradient(135deg,rgba(240,249,255,.96),rgba(240,253,244,.94))}
@@ -123,12 +117,7 @@ window.addEventListener("load",function(){
     hideOldChat();
     document.querySelectorAll("img").forEach(fixImg);
 
-    // 1. Dai nhan dien co dinh dinh trang (khong chen vao DOM cua React)
-    var rb=document.createElement("div");rb.id="gems-brand-ribbon";
-    rb.innerHTML='<div class="rb-in"><a class="rb-logo" href="'+BP+'/"><img src="'+LOGO_GEMS+'" alt="GEMS"/><span>GEM ECO SYSTEM</span></a><div class="rb-slogan"><b>VIỆN NGHIÊN CỨU Y HỌC SỰ SỐNG (LIMES)</b> · “Thảo dược đến từ thảo mộc — Thuỷ dược đến từ nước Ion Kiềm”</div><a class="rb-logo" href="'+BP+'/research"><span>LIMES</span><img src="'+LOGO_VIEN+'" alt="LIMES"/></a></div>';
-    root.appendChild(rb);
-
-    // 2. Nen chuyen dong z-index:-1
+    // 1. Nen chuyen dong z-index:-1
     var bg=document.createElement("div");bg.id="gems-ambient-bg";bg.innerHTML='<div class="gems-orb orb-1"></div><div class="gems-orb orb-2"></div><div class="gems-orb orb-3"></div><canvas id="gems-ambient-canvas"></canvas>';
     root.appendChild(bg);
     var c=document.getElementById("gems-ambient-canvas");
