@@ -19,6 +19,7 @@ const paymentsRoutes = require("./backend/src/routes/payments");
 const affiliateRoutes = require("./backend/src/routes/affiliate");
 const searchChatRoutes = require("./backend/src/routes/searchChat");
 const adminRoutes = require("./backend/src/routes/admin");
+const youtubeLmsRoutes = require("./backend/src/routes/youtubeLms");
 
 const app = express();
 const PORT = Number(process.env.PORT || 8080);
@@ -49,6 +50,7 @@ app.use("/api/payments", paymentsRoutes);
 app.use("/api/affiliate", affiliateRoutes);
 app.use("/api", searchChatRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/lms", youtubeLmsRoutes);
 
 // 3. Static Frontend Router (phân luồng tự động theo Host: admin.* vs web)
 function resolveStaticFile(rootDir, reqPath) {
