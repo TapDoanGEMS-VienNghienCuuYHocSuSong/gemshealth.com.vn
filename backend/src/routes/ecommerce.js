@@ -6,9 +6,9 @@ const { optionalAuth, requireAuth, requireAdmin } = require("../middleware/auth"
 const router = express.Router();
 
 // ==================== CATALOG (CATEGORIES, BRANDS, STORES, PRODUCTS) ====================
-router.get("/categories", async (_req, res) => res.json({ items: await db.list("product_categories") }));
-router.get("/product-brands", async (_req, res) => res.json({ items: await db.list("product_brands") }));
-router.get("/stores", async (_req, res) => res.json({ items: await db.list("stores") }));
+router.get("/categories", async (_req, res) => res.json(await db.list("product_categories")));
+router.get("/product-brands", async (_req, res) => res.json(await db.list("product_brands")));
+router.get("/stores", async (_req, res) => res.json(await db.list("stores")));
 
 router.get("/products", async (req, res) => {
   let items = await db.list("products");
