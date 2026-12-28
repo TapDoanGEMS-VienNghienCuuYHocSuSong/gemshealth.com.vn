@@ -56,32 +56,65 @@ router.post("/chat", async (req, res) => {
     })
     .sort((a, b) => b.score - a.score);
 
-  const topDocs = scored.slice(0, 3).map((x) => x.doc);
+  const topDocs = scored.slice(0, 4).map((x) => x.doc);
+  const canonicalDocs = docs.filter((d) => d.category === "CANONICAL_CHON_NHU").slice(0, 3);
+  const mergedContext = [...canonicalDocs, ...topDocs.filter((d) => d.category !== "CANONICAL_CHON_NHU")].slice(0, 5);
 
+  // If GEMINI_API_KEY is configured, call Gemini Flash grounded on CANONICAL_CHON_NHU + chatbot_docs!
   if (process.env.GEMINI_API_KEY) {
     try {
-      const context = topDocs.map((d) => `[${d.title}]: ${d.content}`).join("\n");
+      const context = mergedContext.map((d) => `[${d.category} | ${d.title}]: ${String(d.content || "").slice(0, 1200)}`).join("\n\n");
       const resp = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            contents: [{ role: "user", parts: [{ text: `Bạn là trợ lý tư vấn của GEMS Health. Trả lời ngắn gọn, chính xác bằng tiếng Việt dựa trên tài liệu sau:\n${context}\n\nCâu hỏi: ${message}` }] }],
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  {
+                    text: `Bạn là Trợ Lý Hệ Sinh Thái GEMS (Viện Nghiên Cứu Y Học Sự Sống).
+NGUYÊN TẮC BẤT DI BẤT DỊCH (ƯU TIÊN SỐ 1):
+- Luôn lấy Kiến thức gốc Chánh pháp Đức Phật Thích Ca từ Thư viện Chơn Như (Nhân Quả, Giới – Định – Tuệ, Tứ Diệu Đế, Bát Chánh Đạo, đạo đức không làm khổ mình khổ người) làm chuẩn mực tối cao để đối chiếu và giải đáp.
+- Tuyệt đối KHÔNG tuyên truyền mê tín dị đoan, bói toán, cúng sao giải hạn, xin xăm, bùa chú, cầu xin tha lực, xem ngày giờ tốt xấu hay thần thánh hóa. Nếu người dùng hỏi về mê tín, hãy giải thích nhẹ nhàng, rõ ràng theo đúng Nhân Quả và Chánh pháp.
+
+Tài liệu tham chiếu từ Supabase:
+${context}
+
+Câu hỏi: ${message}`,
+                  },
+                ],
+              },
+            ],
           }),
         }
       );
       const data = await resp.json();
       const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (reply) return res.json({ message: { role: "assistant", content: reply }, reply, sources: topDocs.map((d) => d.title), mode: "gemini" });
+      if (reply) {
+        return res.json({
+          message: { role: "assistant", content: reply },
+          reply,
+          sources: topDocs.map((d) => d.title),
+          mode: "gemini",
+        });
+      }
     } catch (_) {}
   }
 
+  // Fallback: free zero-API-key knowledge-base response
   const best = scored[0]?.score > 0 ? scored[0].doc : topDocs[0];
   const reply = best
     ? `Theo tài liệu "${best.title}": ${best.content}`
     : "Xin chào! Tôi là trợ lý GEMS Health. Bạn có thể hỏi về sản phẩm, thư viện Ebook, khóa học hoặc chính sách vận chuyển.";
-  res.json({ message: { role: "assistant", content: reply }, reply, sources: best ? [best.title] : [], mode: "local-kb" });
+  res.json({
+    message: { role: "assistant", content: reply },
+    reply,
+    sources: best ? [best.title] : [],
+    mode: "local-kb",
+  });
 });
 
 module.exports = router;
