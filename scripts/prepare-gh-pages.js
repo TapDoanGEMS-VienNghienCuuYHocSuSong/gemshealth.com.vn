@@ -167,6 +167,7 @@ window.addEventListener("DOMContentLoaded",function(){
     mountSection("gems-sync-courses","",
       '<div class="gems-sync-head"><div class="h-brand"><img src="'+LOGO_VIEN+'" alt="LIMES"/><div><h2>🎓 Đào Tạo &amp; Trung Tâm Thi Chứng Nhận GEMS × LIMES</h2><p>Đồng bộ đầy đủ các chương trình đào tạo chuyên sâu, Hệ Thống Thi Của Viện (Level 1–6) và Thi Sứ Giả GEMS</p></div></div><span class="gems-sync-badge">ĐÀO TẠO &amp; KHẢO THÍ</span></div>'
       +'<div class="gems-sync-grid">'
+      +'<div class="gems-sync-card"><div><h3>📺 Lớp Học Video YouTube AI (Tự Động)</h3><p>Xem lại toàn bộ video bài giảng YouTube của Viện, đọc tóm tắt AI, làm bài tập ôn tập từng buổi và mở khóa bài thi kết thúc khóa học.</p></div><a class="gems-cta gold" href="'+BP+'/lms-youtube/">Vào Học Video YouTube AI →</a></div>'
       +'<div class="gems-sync-card"><div><h3>🏛️ Hệ Thống Thi Tốt Nghiệp Của Viện</h3><p>Chấm điểm tự động &amp; xét cấp Giấy Chứng Nhận chính thức từ Level 1 đến Level 6.</p><div class="gems-pill-grid"><a href="'+EXAM+'/level-1/" target="_blank">Level 1</a><a href="'+EXAM+'/level-2/" target="_blank">Level 2</a><a href="'+EXAM+'/level-3/" target="_blank">Level 3</a><a href="'+EXAM+'/level-4/" target="_blank">Level 4</a><a href="'+EXAM+'/level-5/" target="_blank">Level 5</a><a href="'+EXAM+'/level-6/" target="_blank">Level 6</a></div></div><a class="gems-cta" href="'+EXAM+'/" target="_blank">Mở Cổng Thi Của Viện →</a></div>'
       +'<div class="gems-sync-card"><div><h3>🌟 Bài Thi Cuối Khóa Sứ Giả GEMS</h3><p>Cổng thi chính thức chương trình Sứ Giả GEMS – Lan Tỏa Giá Trị, cấp chứng nhận trực tuyến.</p></div><a class="gems-cta gold" href="'+SUGIA+'/" target="_blank">Vào Thi Sứ Giả GEMS →</a></div>'
       +'<div class="gems-sync-card"><div><h3>🥗 Khóa Học Dinh Dưỡng Khoa Học</h3><p>Giáo trình dinh dưỡng chuẩn khoa học, trợ lý AI 24/7 và cấp chứng nhận hoàn thành khóa học.</p></div><a class="gems-cta leaf" href="'+DD+'/" target="_blank">Vào Khóa Dinh Dưỡng →</a></div>'
@@ -281,7 +282,7 @@ function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (entry.name === "thi") continue;
+      if (entry.name === "thi" || entry.name === "lms-youtube") continue;
       walk(full);
     } else if (entry.name.endsWith(".html")) patchHtml(full);
     else if (entry.name.endsWith(".css")) patchCss(full);
