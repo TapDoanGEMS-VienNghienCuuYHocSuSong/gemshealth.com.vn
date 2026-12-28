@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Học Tập &amp; Thi Trực Tuyến YouTube AI — GEMS × LIMES</title>
+  <style>
+    :root{--navy:#0f295c;--blue:#3e62ad;--sky:#0ea5e9;--gold:#c89b2b;--gold2:#dab455;--leaf:#16a34a;--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#475569}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#e0f2fe 0%,#f8fafc 45%,#f0fdf4 100%);color:var(--text);min-height:100vh}
+    .topbar{background:linear-gradient(90deg,#0f295c 0%,#1e40af 48%,#0369a1 80%,#15803d 100%);color:#fff;padding:12px 20px;border-bottom:3px solid var(--gold2);position:sticky;top:0;z-index:40;box-shadow:0 6px 20px rgba(15,41,92,.2)}
+    .topbar-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+    .brand img{width:38px;height:38px;border-radius:9999px;background:#fff;padding:2px;border:1.5px solid var(--gold2);object-fit:contain}
+    .brand h1{margin:0;font-size:16px;font-weight:800;line-height:1.2}
+    .brand small{display:block;font-size:11.5px;color:#fde047}
+    .user-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .btn{border:0;border-radius:10px;padding:9px 15px;font-size:13.5px;font-weight:700;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+    .btn-primary{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff}
+    .btn-primary:hover{opacity:.92}
+    .btn-gold{background:linear-gradient(135deg,#a16207,#ca8a04);color:#fff}
+    .btn-leaf{background:linear-gradient(135deg,#15803d,#0d9488);color:#fff}
+    .btn-ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}
+    .btn-outline{background:#fff;color:var(--navy);border:1.5px solid #cbd5e1}
+    .wrap{max-width:1240px;margin:24px auto;padding:0 18px 60px}
+    .card{background:var(--card);border:1.5px solid #e2e8f0;border-radius:18px;padding:20px;box-shadow:0 8px 26px rgba(15,41,92,.07);margin-bottom:20px}
+    .admin-card{border-top:4px solid var(--gold);background:linear-gradient(135deg,#fff,#fefce8)}
+    .grid-courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+    .course-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:all .18s;cursor:pointer}
+    .course-card:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 14px 30px rgba(15,41,92,.14)}
+    .course-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#0f295c}
+    .course-body{padding:16px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+    .progress-bar{height:8px;background:#e2e8f0;border-radius:9999px;overflow:hidden;margin:8px 0}
+    .progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--leaf));transition:width .25s}
+    .classroom{display:grid;grid-template-columns:340px 1fr;gap:20px}
+    @media(max-width:920px){.classroom{grid-template-columns:1fr}}
+    .lesson-list{max-height:76vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+    .lesson-item{border:1.5px solid #e2e8f0;border-radius:12px;padding:10px 12px;cursor:pointer;background:#f8fafc;transition:all .15s}
+    .lesson-item.active{border-color:var(--blue);background:#eff6ff}
+    .lesson-item.done{border-left:4px solid var(--leaf)}
+    .yt-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+    .summary-box{background:#f8fafc;border-left:4px solid var(--blue);border-radius:12px;padding:14px 16px;margin:14px 0;white-space:pre-wrap;line-height:1.6;font-size:14px}
+    .kp-list{margin:8px 0 0;padding-left:20px;color:#1e293b;font-size:13.5px;line-height:1.6}
+    .quiz-q{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:12px}
+    .quiz-opt{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border-radius:9px;cursor:pointer;margin-top:6px;background:#fff;border:1px solid #e2e8f0;font-size:13.5px}
+    .quiz-opt:hover{border-color:var(--blue);background:#eff6ff}
+    .inp{width:100%;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-size:14px;outline:none}
+    .inp:focus{border-color:var(--blue)}
+    .modal-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:100;align-items:center;justify-content:center;padding:16px}
+    .modal-bg.open{display:flex}
+    .modal{background:#fff;border-radius:18px;padding:24px;max-width:420px;width:100%;box-shadow:0 24px 60px rgba(15,23,42,.3)}
+    .badge{display:inline-block;padding:3px 10px;border-radius:9999px;font-size:12px;font-weight:700}
+    .badge-green{background:#dcfce7;color:#166534}
+    .badge-blue{background:#dbeafe;color:#1e40af}
+    .badge-gold{background:#fef9c3;color:#854d0e}
+    .cert-box{background:linear-gradient(135deg,#eff6ff,#fefce8);border:2px solid var(--gold);border-radius:16px;padding:20px;text-align:center;margin-top:14px}
+    .hidden{display:none !important}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="../">
+        <img src="../logo.png" alt="GEMS" onerror="this.style.display='none'" />
+        <div>
+          <h1>HỆ THỐNG HỌC TẬP &amp; KHẢO THÍ YOUTUBE AI</h1>
+          <small>GEM ECO SYSTEM × VIỆN NGHIÊN CỨU Y HỌC SỰ SỐNG (LIMES)</small>
+        </div>
+      </a>
+      <div class="user-box" id="userBox">
+        <a class="btn btn-ghost" href="../">← Trang chủ</a>
+        <button class="btn btn-gold" id="btnOpenLogin">Đăng nhập học viên</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Khu vuc Quan Tri Dong Bo YouTube (chi hien khi la ADMIN / SUPER_ADMIN) -->
+    <section class="card admin-card hidden" id="adminSyncPanel">
+      <h2 style="margin:0 0 6px;color:#0f295c;font-size:18px">⚙️ Quản Trị Đồng Bộ Danh Sách Phát YouTube Tự Động (Cloud Run + AI)</h2>
+      <p style="margin:0 0 14px;font-size:13.5px;color:#475569">Dán link hoặc ID Danh sách phát YouTube — hệ thống sẽ tự kéo toàn bộ video bằng <b>YouTube API Key</b>, dùng AI tóm tắt lưu vào <b>Supabase Chatbot</b> và tự động sinh bài tập + ngân hàng đề thi cuối khóa.</p>
+      <div style="display:grid;grid-template-columns:1fr 220px auto;gap:10px;align-items:center">
+        <input class="inp" id="syncPlaylistInput" placeholder="https://www.youtube.com/playlist?list=PLxxxxxxxx..." />
+        <input class="inp" id="syncCustomTitle" placeholder="Tên khóa học (tùy chọn)" />
+        <button class="btn btn-gold" id="btnSyncPlaylist">🔄 Đồng bộ ngay</button>
+      </div>
+      <div id="syncStatus" style="margin-top:10px;font-size:13.5px;font-weight:600"></div>
+    </section>
+
+    <!-- Danh sach Khoa hoc -->
+    <section id="viewCourses">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+          <div>
+            <h2 style="margin:0;color:#0f295c;font-size:20px">📚 Danh Sách Khóa Học Video YouTube</h2>
+            <p style="margin:4px 0 0;color:#475569;font-size:13.5px">Đăng nhập để lưu tiến độ xem từng buổi học, làm bài tập ôn tập và mở khóa Bài Thi Kết Thúc Khóa Học.</p>
+          </div>
+          <button class="btn btn-outline" id="btnRefreshCourses">↻ Làm mới</button>
+        </div>
+        <div class="grid-courses" id="coursesGrid">Đang tải danh sách khóa học...</div>
+      </div>
+    </section>
+
+    <!-- Phong hoc chi tiet -->
+    <section id="viewClassroom" class="hidden">
+      <div style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <button class="btn btn-outline" id="btnBackCourses">← Quay lại danh sách khóa học</button>
+        <div id="courseProgressBadge"></div>
+      </div>
+      <div class="classroom">
+        <aside class="card" style="margin:0">
+          <h3 id="crTitle" style="margin:0 0 8px;color:#0f295c;font-size:16px"></h3>
+          <div class="progress-bar"><div class="progress-fill" id="crProgBar" style="width:0%"></div></div>
+          <div id="crProgText" style="font-size:12.5px;color:#475569;margin-bottom:12px"></div>
+          <div class="lesson-list" id="lessonList"></div>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0">
+            <button class="btn btn-gold" id="btnStartFinalExam" style="width:100%;justify-content:center">🏆 Làm Bài Thi Kết Thúc Khóa Học</button>
+            <div id="finalExamHint" style="font-size:12px;color:#64748b;margin-top:6px;text-align:center"></div>
+          </div>
+        </aside>
+
+        <section class="card" style="margin:0" id="lessonStage">
+          <div id="stageLessonView">
+            <iframe class="yt-frame" id="ytPlayer" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px">
+              <h2 id="curLessonTitle" style="margin:0;font-size:19px;color:#0f295c"></h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-leaf" id="btnMarkWatched">✓ Hoàn thành xem buổi học</button>
+                <button class="btn btn-primary" id="btnOpenQuiz">📝 Làm bài tập ôn tập</button>
+              </div>
+            </div>
+            <div class="summary-box">
+              <b style="color:#0f295c">🧠 Tóm tắt kiến thức AI (đã đồng bộ vào Trợ Lý Chatbot):</b>
+              <div id="curLessonSummary" style="margin-top:6px"></div>
+              <ul class="kp-list" id="curLessonKeyPoints"></ul>
+            </div>
+            <div id="quizContainer" class="hidden" style="margin-top:18px"></div>
+          </div>
+          <div id="stageFinalExamView" class="hidden"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Dang Nhap / Dang Ky -->
+  <div class="modal-bg" id="authModal">
+    <div class="modal">
+      <h3 style="margin:0 0 12px;color:#0f295c" id="authTitle">Đăng nhập Học Viên GEMS × LIMES</h3>
+      <form id="authForm" style="display:flex;flex-direction:column;gap:10px">
+        <input class="inp hidden" id="authFullName" placeholder="Họ và tên đầy đủ" />
+        <input class="inp" id="authEmail" type="email" placeholder="Email của bạn" required />
+        <input class="inp" id="authPassword" type="password" placeholder="Mật khẩu" required />
+        <div id="authError" style="color:#dc2626;font-size:13px"></div>
+        <button class="btn btn-primary" type="submit" id="authSubmitBtn" style="justify-content:center">Đăng nhập</button>
+        <button class="btn btn-outline" type="button" id="authToggleMode" style="justify-content:center">Chưa có tài khoản? Đăng ký học viên mới</button>
+        <button class="btn btn-outline" type="button" id="authCloseBtn" style="justify-content:center">Đóng</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = location.hostname.endsWith("github.io")
+      ? "https://gemshealth-platform-112829855860.asia-southeast1.run.app"
+      : "";
+
+    let token = localStorage.getItem("accessToken") || "";
+    let currentUser = null;
+    let currentCourse = null;
+    let currentLesson = null;
+    let isRegisterMode = false;
+
+    async function api(path, opts = {}) {
+      const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
+      if (token) headers.Authorization = "Bearer " + token;
+      const r = await fetch(API_BASE + path, { ...opts, headers });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(data.error || data.message || "Lỗi kết nối máy chủ");
+      return data;
+    }
+
+    async function loadMe() {
+      if (!token) { renderUserBox(); return; }
+      try {
+        const res = await api("/api/members/users/me");
+        currentUser = res.user || res;
+      } catch (_) {
+        token = ""; localStorage.removeItem("accessToken"); currentUser = null;
+      }
+      renderUserBox();
+    }
+
+    function renderUserBox() {
+      const box = document.getElementById("userBox");
+      const adminPanel = document.getElementById("adminSyncPanel");
+      if (currentUser) {
+        const isAdmin = ["ADMIN", "SUPER_ADMIN"].includes(currentUser.role);
+        adminPanel.classList.toggle("hidden", !isAdmin);
+        box.innerHTML = `<a class="btn btn-ghost" href="../">← Trang chủ</a><span style="font-size:13px;font-weight:700">👤 ${currentUser.full_name || currentUser.email}</span><button class="btn btn-ghost" id="btnLogout">Đăng xuất</button>`;
+        document.getElementById("btnLogout").onclick = () => {
+          token = ""; currentUser = null; localStorage.removeItem("accessToken");
+          renderUserBox(); loadCourses();
+        };
+      } else {
+        adminPanel.classList.add("hidden");
+        box.innerHTML = `<a class="btn btn-ghost" href="../">← Trang chủ</a><button class="btn btn-gold" id="btnOpenLogin">Đăng nhập học viên</button>`;
+        document.getElementById("btnOpenLogin").onclick = () => document.getElementById("authModal").classList.add("open");
+      }
+    }
+
+    async function loadCourses() {
+      const grid = document.getElementById("coursesGrid");
+      grid.innerHTML = "Đang tải khóa học từ Supabase...";
+      try {
+        const { items = [] } = await api("/api/lms/playlists");
+        if (!items.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px;color:#475569">Chưa có khóa học YouTube nào được đồng bộ. Quản trị viên hãy đăng nhập và dán Link Danh sách phát YouTube ở khung phía trên để tự động khởi tạo!</div>`;
+          return;
+        }
+        grid.innerHTML = items.map(pl => `
+          <div class="course-card" onclick="openCourse('${pl.id}')">
+            <img class="course-thumb" src="${pl.thumbnail_url || '../logo.png'}" alt="${pl.title}" />
+            <div class="course-body">
+              <div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+                  <span class="badge badge-blue">📺 ${pl.lessonCount} buổi học</span>
+                  ${pl.certificateCode ? `<span class="badge badge-gold">🏆 ${pl.certificateCode}</span>` : ""}
+                </div>
+                <h3 style="margin:0 0 6px;font-size:16px;color:#0f295c">${pl.title}</h3>
+                <p style="margin:0 0 10px;font-size:13px;color:#475569;line-height:1.45">${(pl.description || "").slice(0, 120)}</p>
+              </div>
+              <div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${pl.progressPercent}%"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:#475569">
+                  <span>Tiến độ: <b>${pl.completedCount}/${pl.lessonCount}</b> (${pl.progressPercent}%)</span>
+                  <span style="color:#0f295c;font-weight:700">Vào học →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      } catch (e) {
+        grid.innerHTML = `<div style="color:#dc2626">Lỗi tải khóa học: ${e.message}</div>`;
+      }
+    }
+
+    window.openCourse = async function(playlistId) {
+      document.getElementById("viewCourses").classList.add("hidden");
+      document.getElementById("viewClassroom").classList.remove("hidden");
+      document.getElementById("stageFinalExamView").classList.add("hidden");
+      document.getElementById("stageLessonView").classList.remove("hidden");
+      const data = await api("/api/lms/playlists/" + playlistId);
+      currentCourse = data;
+      document.getElementById("crTitle").textContent = data.playlist.title;
+      document.getElementById("crProgBar").style.width = data.progressPercent + "%";
+      document.getElementById("crProgText").textContent = `Đã hoàn thành ${data.completedCount}/${data.totalLessons} video (${data.progressPercent}%)`;
+      const btnFinal = document.getElementById("btnStartFinalExam");
+      const hint = document.getElementById("finalExamHint");
+      const passedCert = (data.finalExams || []).find(e => e.passed && e.certificate_code);
+      if (passedCert) {
+        hint.innerHTML = `<span class="badge badge-green">✓ Đã đạt (${passedCert.score_percent}%) · Mã CN: ${passedCert.certificate_code}</span>`;
+      } else if (data.finalExamUnlocked) {
+        hint.textContent = "🎉 Đã mở khóa! Bạn đủ điều kiện làm Bài Thi Kết Thúc Khóa Học.";
+      } else {
+        hint.textContent = `Cần xem hoàn thành đủ ${data.totalLessons} video để mở khóa thi kết thúc.`;
+      }
+      btnFinal.onclick = () => startFinalExam(data.playlist.id);
+
+      const listEl = document.getElementById("lessonList");
+      listEl.innerHTML = data.lessons.map((l, idx) => `
+        <div class="lesson-item ${l.progress.watched_completed ? 'done' : ''}" id="li_${l.id}" onclick="selectLesson('${l.id}')">
+          <div style="font-size:13px;font-weight:700;color:#0f295c">Buổi ${idx + 1}: ${l.title}</div>
+          <div style="font-size:11.5px;color:#475569;margin-top:4px;display:flex;gap:8px">
+            <span>${l.progress.watched_completed ? '✅ Đã xem' : '⏳ Chưa xem'}</span>
+            <span>${l.progress.quiz_attempts > 0 ? `📝 Điểm cao nhất: ${l.progress.quiz_best_score}%` : ''}</span>
+          </div>
+        </div>
+      `).join("");
+
+      if (data.lessons.length) selectLesson(data.lessons[0].id);
+    };
+
+    window.selectLesson = function(lessonId) {
+      const l = currentCourse.lessons.find(x => x.id === lessonId);
+      if (!l) return;
+      currentLesson = l;
+      document.getElementById("stageFinalExamView").classList.add("hidden");
+      document.getElementById("stageLessonView").classList.remove("hidden");
+      document.querySelectorAll(".lesson-item").forEach(el => el.classList.remove("active"));
+      document.getElementById("li_" + l.id)?.classList.add("active");
+      document.getElementById("ytPlayer").src = `https://www.youtube.com/embed/${l.youtube_video_id}?rel=0`;
+      document.getElementById("curLessonTitle").textContent = l.title;
+      document.getElementById("curLessonSummary").textContent = l.ai_summary || "Chưa có tóm tắt AI cho bài giảng này.";
+      const kps = Array.isArray(l.ai_key_points) ? l.ai_key_points : [];
+      document.getElementById("curLessonKeyPoints").innerHTML = kps.map(k => `<li>${k}</li>`).join("");
+      document.getElementById("quizContainer").classList.add("hidden");
+      document.getElementById("quizContainer").innerHTML = "";
+    };
+
+    document.getElementById("btnMarkWatched").onclick = async () => {
+      if (!currentUser) { document.getElementById("authModal").classList.add("open"); return; }
+      if (!currentLesson) return;
+      await api(`/api/lms/lessons/${currentLesson.id}/complete`, { method: "POST" });
+      await openCourse(currentCourse.playlist.id);
+      selectLesson(currentLesson.id);
+      alert("Đã ghi nhận hoàn thành xem buổi học!");
+    };
+
+    document.getElementById("btnOpenQuiz").onclick = async () => {
+      if (!currentUser) { document.getElementById("authModal").classList.add("open"); return; }
+      if (!currentLesson) return;
+      const box = document.getElementById("quizContainer");
+      box.classList.remove("hidden");
+      box.innerHTML = "Đang tải câu hỏi ôn tập...";
+      try {
+        const qz = await api(`/api/lms/lessons/${currentLesson.id}/quiz`);
+        if (!qz.questions?.length) { box.innerHTML = "Chưa có câu hỏi ôn tập cho buổi này."; return; }
+        box.innerHTML = `<h3 style="margin:0 0 12px;color:#0f295c">📝 Bài Tập Ôn Tập: ${qz.lessonTitle}</h3>` +
+          qz.questions.map((q, i) => `
+            <div class="quiz-q">
+              <div style="font-weight:700;font-size:14px">Câu ${i + 1}: ${q.question}</div>
+              ${q.options.map((opt, oi) => `<label class="quiz-opt"><input type="radio" name="q_${q.id}" value="${oi}"/><span>${opt}</span></label>`).join("")}
+            </div>
+          `).join("") +
+          `<button class="btn btn-primary" id="btnSubmitLessonQuiz">Nộp bài ôn tập</button><div id="lessonQuizResult" style="margin-top:12px"></div>`;
+        document.getElementById("btnSubmitLessonQuiz").onclick = async () => {
+          const answers = {};
+          qz.questions.forEach(q => {
+            const sel = document.querySelector(`input[name="q_${q.id}"]:checked`);
+            if (sel) answers[q.id] = Number(sel.value);
+          });
+          const res = await api(`/api/lms/lessons/${currentLesson.id}/quiz/submit`, { method: "POST", body: JSON.stringify({ answers }) });
+          document.getElementById("lessonQuizResult").innerHTML = `
+            <div class="card" style="background:${res.passed ? '#f0fdf4' : '#fef2f2'};border-color:${res.passed ? '#86efac' : '#fecaca'}">
+              <b>Kết quả: ${res.correct}/${res.total} câu đúng (${res.scorePercent}%) — ${res.passed ? '🎉 ĐẠT' : 'Cần ôn tập thêm'}</b>
+              ${res.details.map((d, i) => `<div style="margin-top:8px;font-size:13px"><b>Câu ${i + 1}:</b> ${d.isCorrect ? '✅ Đúng' : '❌ Chưa đúng'} — ${d.explanation}</div>`).join("")}
+            </div>`;
+        };
+      } catch (e) { box.innerHTML = `<div style="color:#dc2626">${e.message}</div>`; }
+    };
+
+    async function startFinalExam(playlistId) {
+      if (!currentUser) { document.getElementById("authModal").classList.add("open"); return; }
+      try {
+        const exam = await api(`/api/lms/playlists/${playlistId}/final-exam`);
+        document.getElementById("stageLessonView").classList.add("hidden");
+        const fv = document.getElementById("stageFinalExamView");
+        fv.classList.remove("hidden");
+        fv.innerHTML = `<h2 style="margin:0 0 8px;color:#0f295c">🏆 Bài Thi Kết Thúc Khóa Học: ${exam.courseTitle}</h2>
+          <p style="margin:0 0 16px;font-size:13.5px;color:#475569">Đề thi tổng hợp tự động từ toàn bộ kiến thức các video bài giảng. Yêu cầu đạt từ <b>${exam.passScorePercent}%</b> trở lên để nhận Mã Chứng Nhận.</p>` +
+          exam.questions.map((q, i) => `
+            <div class="quiz-q">
+              <div style="font-weight:700;font-size:14px">Câu ${i + 1}: ${q.question}</div>
+              ${q.options.map((opt, oi) => `<label class="quiz-opt"><input type="radio" name="fe_${q.id}" value="${oi}"/><span>${opt}</span></label>`).join("")}
+            </div>
+          `).join("") +
+          `<button class="btn btn-gold" id="btnSubmitFinalExam">Nộp Bài Thi Kết Thúc</button><div id="finalExamResult" style="margin-top:14px"></div>`;
+        document.getElementById("btnSubmitFinalExam").onclick = async () => {
+          const answers = {};
+          exam.questions.forEach(q => {
+            const sel = document.querySelector(`input[name="fe_${q.id}"]:checked`);
+            answers[q.id] = sel ? Number(sel.value) : -1;
+          });
+          const res = await api(`/api/lms/playlists/${playlistId}/final-exam/submit`, { method: "POST", body: JSON.stringify({ answers }) });
+          document.getElementById("finalExamResult").innerHTML = res.passed
+            ? `<div class="cert-box"><h2 style="margin:0 0 8px;color:#0f295c">🎉 CHÚC MỪNG HOÀN THÀNH KHÓA HỌC!</h2><p style="margin:0 0 8px">Điểm số: <b>${res.correct}/${res.total} (${res.scorePercent}%)</b></p><p style="margin:0;font-size:16px">Mã Chứng Nhận: <b style="color:#a16207">${res.certificateCode}</b></p></div>`
+            : `<div class="card" style="background:#fef2f2;border-color:#fecaca"><b>Kết quả: ${res.correct}/${res.total} (${res.scorePercent}%) — Chưa đạt mức ${exam.passScorePercent}%. Bạn có thể ôn lại video và thi lại!</b></div>`;
+        };
+      } catch (e) { alert(e.message); }
+    }
+
+    // Admin Sync Playlist
+    document.getElementById("btnSyncPlaylist").onclick = async () => {
+      const playlistUrl = document.getElementById("syncPlaylistInput").value.trim();
+      const customTitle = document.getElementById("syncCustomTitle").value.trim();
+      const st = document.getElementById("syncStatus");
+      if (!playlistUrl) { st.textContent = "Vui lòng nhập Link hoặc ID Danh sách phát YouTube."; return; }
+      st.style.color = "#1e40af";
+      st.textContent = "⏳ Đang gọi YouTube API + AI tóm tắt kiến thức vào Supabase & tạo bài tập... (có thể mất 15–60 giây)";
+      try {
+        const res = await api("/api/lms/admin/sync-playlist", { method: "POST", body: JSON.stringify({ playlistUrl, customTitle }) });
+        st.style.color = "#15803d";
+        st.textContent = `✅ Đồng bộ thành công khóa "${res.playlist.title}": ${res.totalVideos} video (${res.added} mới, ${res.updated} cập nhật) · Chế độ AI: ${res.aiMode}`;
+        loadCourses();
+      } catch (e) {
+        st.style.color = "#dc2626";
+        st.textContent = "❌ " + e.message;
+      }
+    };
+
+    // Auth Modal handlers
+    document.getElementById("authToggleMode").onclick = () => {
+      isRegisterMode = !isRegisterMode;
+      document.getElementById("authFullName").classList.toggle("hidden", !isRegisterMode);
+      document.getElementById("authTitle").textContent = isRegisterMode ? "Đăng ký Học Viên Mới" : "Đăng nhập Học Viên GEMS × LIMES";
+      document.getElementById("authSubmitBtn").textContent = isRegisterMode ? "Tạo tài khoản" : "Đăng nhập";
+      document.getElementById("authToggleMode").textContent = isRegisterMode ? "Đã có tài khoản? Đăng nhập" : "Chưa có tài khoản? Đăng ký học viên mới";
+    };
+    document.getElementById("authCloseBtn").onclick = () => document.getElementById("authModal").classList.remove("open");
+    document.getElementById("authForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("authError"); errEl.textContent = "";
+      try {
+        const endpoint = isRegisterMode ? "/api/members/auth/register" : "/api/members/auth/login";
+        const body = { email: document.getElementById("authEmail").value, password: document.getElementById("authPassword").value };
+        if (isRegisterMode) body.fullName = document.getElementById("authFullName").value;
+        const res = await api(endpoint, { method: "POST", body: JSON.stringify(body) });
+        token = res.accessToken; localStorage.setItem("accessToken", token);
+        currentUser = res.user;
+        document.getElementById("authModal").classList.remove("open");
+        renderUserBox(); loadCourses();
+      } catch (err) { errEl.textContent = err.message; }
+    };
+
+    document.getElementById("btnBackCourses").onclick = () => {
+      document.getElementById("viewClassroom").classList.add("hidden");
+      document.getElementById("viewCourses").classList.remove("hidden");
+      loadCourses();
+    };
+    document.getElementById("btnRefreshCourses").onclick = loadCourses;
+
+    loadMe().then(loadCourses);
+  </script>
+</body>
+</html>
